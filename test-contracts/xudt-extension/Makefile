@@ -8,7 +8,7 @@ RUST_LLD = $(shell rustc --print sysroot)/lib/rustlib/$(shell rustc -vV | sed -n
 
 .PHONY: build
 build:
-	RUSTFLAGS="-C relocation-model=pic -C target-feature=+zba,+zbb,+zbc,+zbs,-a" \
+	RUSTFLAGS="-C relocation-model=pic -C target-feature=+zba,+zbb,+zbc,+zbs,-a -C passes=lower-atomic" \
 		cargo build -p xudt-extension --target riscv64imac-unknown-none-elf $(MODE_ARGS)
 	mkdir -p $(TOP)/$(BUILD_DIR)
 	$(RUST_LLD) -flavor gnu -shared -z separate-code -z notext --no-undefined --gc-sections \
