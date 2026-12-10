@@ -38,13 +38,10 @@ Manages the channel’s locked assets (CKB or SUDT).
 Ensures that only the channel’s participants can withdraw or move funds.
 
 ## Prerequisites
-Update the rustc version to 1.85.0 and install the following:
+Use stable Rust via rustup. On Ubuntu 24.04 (the CI runner), install the following:
 ```
-sudo apt install gcc-riscv64-unknown-elf binutils-riscv64-unknown-elf \
+sudo apt install clang-18 llvm-18 gcc-riscv64-unknown-elf binutils-riscv64-unknown-elf \
 libc6-dev-riscv64-cross libc6-riscv64-cross linux-libc-dev-riscv64-cross
-```
-```
-wget https://apt.llvm.org/llvm.sh && chmod +x llvm.sh && sudo ./llvm.sh 18 && rm llvm.sh
 ```
 ```
 cargo install cargo-generate
