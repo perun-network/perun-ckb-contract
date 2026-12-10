@@ -30,6 +30,7 @@ jobs:
         sudo apt-get update
         sudo apt-get install -y gcc-riscv64-unknown-elf binutils-riscv64-unknown-elf libc6-dev-riscv64-cross libc6-riscv64-cross linux-libc-dev-riscv64-cross
         wget https://apt.llvm.org/llvm.sh && chmod +x llvm.sh && sudo ./llvm.sh 18 && rm llvm.sh
+        sudo apt-get install -y llvm-18
         cargo install cargo-generate
         rustup target add riscv64imac-unknown-none-elf
     - name: Create Symlink
